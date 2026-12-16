@@ -1,69 +1,56 @@
 # 🇪🇬 Egypt Energy Pulse
-### An End-to-End Data Engineering & Analytics Project
+### End-to-End Data Engineering & Analytics Project
 
-Egypt Energy Pulse is a data engineering and analytics project that explores electricity consumption patterns across Egypt's 27 governorates. It demonstrates an end-to-end data workflow, from synthetic data generation and cloud-based storage to data cleaning, dimensional modeling, machine learning, and interactive Power BI dashboards.
+Egypt Energy Pulse is an end-to-end data engineering and analytics project focused on exploring electricity consumption patterns across Egypt's 27 governorates.
 
-> **Data Disclaimer:** This project uses synthetically generated data for educational and analytical purposes. The datasets do not represent official electricity consumption, population, or weather statistics published by Egyptian government entities.
+The project demonstrates a complete data workflow, starting with synthetic data generation and data cleaning, followed by data warehousing, feature engineering, machine learning forecasting, and interactive Power BI dashboards.
+
+> **Data Disclaimer:** All datasets used in this project are synthetically generated for educational and analytical purposes. They do not represent official Egyptian government statistics or actual national electricity consumption figures.
 
 ---
 
 ## 📌 Project Overview
 
-The project aims to build an analytical data platform that organizes electricity, weather, population, governorate, and calendar data into a structured model.
+The project integrates five datasets covering electricity, weather, population, governorates, and calendar information to build an analytical platform for exploring electricity consumption patterns.
 
-The resulting datasets support:
-- Electricity consumption analysis across Egyptian governorates.
-- Regional and monthly consumption comparisons.
-- Exploration of weather and population-related patterns.
-- Identification of unusual consumption behavior.
-- Electricity consumption forecasting.
+### Project Objectives
 
-## 🎯 Project Objectives
-
-- Generate structured datasets representing Egypt's governorates and electricity-related information.
-- Build a cloud-based data storage and processing workflow.
-- Clean and transform raw datasets using PySpark.
-- Design a dimensional data model using a Star Schema.
-- Engineer features for time-series forecasting.
+- Generate synthetic datasets representing Egypt's governorates.
+- Store and process data using Azure Data Lake Storage Gen2 and Azure Databricks.
+- Clean and transform datasets using PySpark.
+- Design a dimensional data warehouse using a Star Schema.
+- Engineer features for electricity consumption forecasting.
+- Evaluate a machine learning forecasting model.
 - Develop interactive Power BI dashboards.
-- Evaluate a machine learning model for electricity consumption forecasting.
 
 ---
 
-## 🏗️ Data Architecture
+## 🏗️ Data Pipeline Architecture
 
-The project follows this workflow:
-
-1. **Data Generation:** Generate synthetic datasets using Python.
-2. **Raw Data Storage:** Upload generated datasets to Azure Data Lake Storage Gen2.
-3. **Data Cleaning:** Process and clean raw datasets using Databricks and PySpark.
-4. **Data Modeling:** Build dimensional tables and a monthly electricity fact table.
-5. **Feature Engineering:** Prepare additional features for forecasting.
-6. **Machine Learning:** Train and evaluate electricity consumption forecasting models.
-7. **Visualization:** Build interactive Power BI dashboards.
-
-### Architecture Flow
+The project follows a multi-stage data engineering workflow:
 
 ```text
-Python Synthetic Data Generation
-              |
-              v
+Python Data Generation
+        |
+        v
 Azure Data Lake Storage Gen2
-          (Raw Layer)
-              |
-              v
+        |
+        v
 Databricks - PySpark
-       (Cleaning Layer)
-              |
-              v
-      Data Modeling
-       (Star Schema)
-              |
-       +------+------+
-       |             |
-       v             v
-  Power BI       ML Forecasting
-  Dashboards       Model
+   Data Cleaning
+        |
+        v
+   Data Modeling
+     Star Schema
+        |
+        v
+    Data Export
+        |
+        +-------------------+
+        |                   |
+        v                   v
+   Power BI            Machine Learning
+   Dashboards           Forecasting
 ```
 
 ---
@@ -73,27 +60,27 @@ Databricks - PySpark
 | Category | Technologies |
 |---|---|
 | Programming | Python |
-| Data Processing | PySpark |
+| Data Processing | PySpark, Pandas |
 | Cloud Storage | Azure Data Lake Storage Gen2 |
 | Data Processing Platform | Azure Databricks |
-| Data Visualization | Power BI |
+| Data Warehousing | Star Schema, Dimensional Modeling |
 | Machine Learning | Scikit-learn |
-| Data Manipulation | Pandas |
+| Data Visualization | Microsoft Power BI |
 | Version Control | Git & GitHub |
 
 ---
 
-## 📊 Dataset Overview
+## 📊 Dataset Information
 
 The project uses five synthetically generated datasets:
 
 | Dataset | Description |
 |---|---|
-| Governorates | Information about Egypt's 27 governorates, regions, and areas |
+| Governorates | Information about Egypt's 27 governorates, including regions and areas |
 | Population | Population-related records |
-| Weather | Monthly weather-related measurements |
+| Weather | Weather-related measurements |
 | Electricity | Monthly electricity consumption records |
-| Calendar | Time and calendar attributes |
+| Calendar | Calendar and time-related attributes |
 
 ### Dataset Coverage
 
@@ -102,40 +89,42 @@ The project uses five synthetically generated datasets:
 - **Monthly Records:** 1,458 governorate-month records.
 - **Calendar Coverage:** 54 months.
 
-The generated datasets intentionally include missing values, inconsistencies, and other data quality issues to simulate real-world data cleaning scenarios.
+The generated datasets intentionally contain data quality issues to simulate real-world data cleaning scenarios.
 
 ---
 
 ## 🧹 Data Cleaning & Processing
 
-Raw datasets are processed using Databricks and PySpark.
+The raw datasets are processed using Databricks and PySpark.
 
 The cleaning workflow includes:
 
 - Handling missing values.
-- Removing or treating invalid records and outliers.
+- Treating invalid records and outliers.
 - Recovering and validating data keys.
-- Addressing inconsistencies across datasets.
-- Applying suitable imputation techniques.
-- Maintaining cleaning and audit information.
+- Addressing data inconsistencies.
+- Applying imputation techniques.
+- Maintaining data quality and audit information.
 
 The cleaned datasets are then prepared for analytical modeling.
 
 ---
 
-## ⭐ Data Modeling
+## ⭐ Data Warehouse & Modeling
 
-The project uses a Star Schema consisting of one fact table and two dimension tables.
+The project implements a Star Schema consisting of one fact table and two dimension tables.
 
 ### Dimension Tables
 
-**1. `dim_governorates`**
+**`dim_governorates`**
+
 - Governorate ID
 - Governorate name
 - Region
 - Area
 
-**2. `dim_calendar`**
+**`dim_calendar`**
+
 - Date ID
 - Date
 - Year
@@ -146,17 +135,17 @@ The project uses a Star Schema consisting of one fact table and two dimension ta
 
 **`fact_energy_monthly`**
 
-The fact table stores monthly electricity information at the following grain:
+The fact table stores electricity information at the following grain:
 
-> One record per governorate per month.
+**One record per governorate per month.**
 
 The logical composite key is:
 
 `(governorate_id, date_id)`
 
-### Machine Learning Dataset
+### Feature Engineering
 
-An additional dataset, `merged_monthly_for_model`, is prepared for forecasting and includes engineered features such as:
+An additional dataset named `merged_monthly_for_model` is prepared for machine learning and includes:
 
 - Lag features.
 - Rolling averages.
@@ -170,7 +159,7 @@ An additional dataset, `merged_monthly_for_model`, is prepared for forecasting a
 
 ## 🤖 Machine Learning & Forecasting
 
-A Linear Regression model was selected for electricity consumption forecasting after evaluating it against alternative approaches.
+A Linear Regression model was selected for electricity consumption forecasting after evaluating alternative approaches.
 
 ### Model Evaluation
 
@@ -189,81 +178,87 @@ A Linear Regression model was selected for electricity consumption forecasting a
 
 ### Forecasting Results
 
-The model produced a six-month forecasting scenario for July–December 2026, with an estimated total consumption of approximately 24.7 million MWh.
+The model generated a six-month forecasting scenario for July–December 2026, with estimated total consumption of approximately **24.7 million MWh**.
 
-A 11.9% planning safety margin was also considered.
+A **11.9% planning safety margin** was also considered.
 
-> **Important:** These metrics and forecasts are based on synthetic data. They represent model evaluation within this project and should not be interpreted as validated predictions of Egypt's actual electricity consumption.
+> These results are based on synthetic data and represent the model's evaluation within this project. They should not be interpreted as official forecasts of Egypt's actual electricity consumption.
 
 ---
 
 ## 📈 Power BI Dashboard
 
-The Power BI report contains four analytical pages:
+The Power BI report consists of four interactive pages designed to analyze electricity consumption patterns across Egypt's governorates.
 
-### 1. Energy Overview
-Provides a high-level view of electricity consumption and key performance indicators.
+### Dashboard 1
 
-### 2. Regional Analysis
-Explores electricity consumption patterns across Egypt's regions and governorates.
+![Dashboard 1](06_Power_BI_Dashboard/Screenshots/dashboard_1.png)
 
-### 3. Drivers & Anomalies
-Examines potential consumption drivers and highlights unusual consumption patterns.
+### Dashboard 2
 
-### 4. Energy Forecasting
-Presents electricity consumption forecasting and future trend analysis.
+![Dashboard 2](06_Power_BI_Dashboard/Screenshots/dashboard_2.png)
+
+### Dashboard 3
+
+![Dashboard 3](06_Power_BI_Dashboard/Screenshots/dashboard_3.png)
+
+### Dashboard 4
+
+![Dashboard 4](06_Power_BI_Dashboard/Screenshots/dashboard_4.png)
+
+The complete Power BI report is available here:
+
+[Open Power BI Report](06_Power_BI_Dashboard/bi.pbix)
 
 ---
 
-## 📂 Project Structure
-
-The following is the recommended repository structure:
+## 📂 Repository Structure
 
 ```text
 Egypt-Energy-Pulse/
 │
-├── data/
-│   ├── raw/
-│   ├── cleaned/
-│   └── modeled/
+├── 01_Data_Generation/
+│   ├── calendar_dataset.py
+│   ├── electricity.py
+│   ├── governorates.py
+│   ├── population.py
+│   └── weather.py
 │
-├── scripts/
-│   └── data_generation/
+├── 02_Data_Cleaning/
+│   └── Cleaning.ipynb
 │
-├── notebooks/
-│   ├── Cleaning.ipynb
-│   ├── Modeling.ipynb
+├── 03_Data_Warehouse/
+│   └── Modeling.ipynb
+│
+├── 04_Data_Export/
 │   └── CSV Export.ipynb
 │
-├── models/
-│   └── forecasting/
+├── 05_Machine_Learning/
+│   └── Model_depi.ipynb
 │
-├── dashboards/
+├── 06_Power_BI_Dashboard/
+│   ├── Screenshots/
+│   │   ├── dashboard_1.png
+│   │   ├── dashboard_2.png
+│   │   ├── dashboard_3.png
+│   │   └── dashboard_4.png
+│   │
 │   └── bi.pbix
 │
-├── docs/
-│   ├── project_documentation.pdf
-│   ├── presentation.pdf
-│   └── erd/
-│
-├── screenshots/
-│   ├── energy_overview.png
-│   ├── regional_analysis.png
-│   ├── drivers_anomalies.png
-│   └── energy_forecasting.png
-│
-├── requirements.txt
-├── .gitignore
 └── README.md
 ```
 
-*This structure is a suggested organization. Adjust it to match the actual files included in the repository.*
+---
+
+## 📚 Documentation & Deliverables
+
+- **Project Documentation:** [View Documentation](https://drive.google.com/file/d/1rn_daHbkdWQrExWAP-dnTGiWRVaGJ23c/view?usp=sharing)
+- **Project Presentation (PDF):** [View Presentation](https://drive.google.com/file/d/1IUy6SfELWtRUpzixAfxFgqjCqOXxrfMP/view?usp=sharing)
+- **Project Demonstration Video:** [Watch Demo](https://drive.google.com/file/d/1eKzRYUc4b2Ja-QTQ0FlLhUZ3Ytj5l8MK/view?usp=sharing)
 
 ---
 
-## 👥 Team & Responsibilities
-
-This project was developed collaboratively as part of the Digital Egypt Pioneers Initiative (DEPI).
+## 👥 Team Members
 
 | Team Member | Responsibility |
 |---|---|
@@ -278,37 +273,31 @@ This project was developed collaboratively as part of the Digital Egypt Pioneers
 
 ---
 
-## 📚 Project Documentation & Deliverables
+## ⚠️ Scope & Limitations
 
-- [Project Documentation](https://drive.google.com/file/d/1rn_daHbkdWQrExWAP-dnTGiWRVaGJ23c/view?usp=sharing)
-- [Project Presentation (PDF)](https://drive.google.com/file/d/1IUy6SfELWtRUpzixAfxFgqjCqOXxrfMP/view?usp=sharing)
-- [Project Demonstration Video](https://drive.google.com/file/d/1eKzRYUc4b2Ja-QTQ0FlLhUZ3Ytj5l8MK/view?usp=sharing)
-
----
-
-## ⚠️ Project Scope & Limitations
-
-- All generated datasets are synthetic.
-- Forecasting results are based on the generated data and are not official national electricity forecasts.
-- Azure Data Factory, Azure Synapse Analytics, and Azure SQL Database were not implemented as part of the delivered workflow.
+- All datasets are synthetic.
+- Forecasting results are based on generated data.
+- Azure Data Factory, Azure Synapse Analytics, and Azure SQL Database were not implemented in the delivered workflow.
 - The project is an educational demonstration of data engineering, analytics, and forecasting concepts.
 
 ---
 
 ## 🚀 Future Improvements
 
-- Integrate additional real-world and officially published datasets.
-- Implement automated orchestration using Azure Data Factory or Apache Airflow.
+- Integrate official real-world datasets.
+- Implement automated pipeline orchestration.
 - Deploy the dimensional model to a managed analytical database.
 - Improve data quality monitoring and pipeline observability.
-- Evaluate additional forecasting models using time-based validation.
-- Automate dashboard data refreshes.
+- Evaluate additional forecasting models.
+- Automate dashboard refreshes.
 
 ---
 
 ## 🙏 Acknowledgments
 
-Special thanks to the Digital Egypt Pioneers Initiative (DEPI), our mentor, and all team members for their collaboration and contributions throughout this project.
+Developed as part of the **Digital Egypt Pioneers Initiative (DEPI)**.
+
+Special thanks to our mentor and all team members for their collaboration and contributions throughout this project.
 
 ---
 
